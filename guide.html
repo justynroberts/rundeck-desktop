@@ -29,13 +29,15 @@
       <li><a href="#around">Finding your way around</a></li>
       <li><a href="#overview">Project overview</a></li>
       <li><a href="#build">Building jobs</a></li>
+      <li><a href="#undo">Undo and history</a></li>
       <li><a href="#options">Job options</a></li>
       <li><a href="#run">Running jobs</a></li>
       <li><a href="#commands">Commands</a></li>
       <li><a href="#nodes">Nodes and the job graph</a></li>
       <li><a href="#admin">Keys and access control</a></li>
       <li><a href="#roi">ROI metrics</a></li>
-      <li><a href="#assistant">The assistant</a></li>
+      <li><a href="#ai">AI features</a></li>
+      <li><a href="#terraform">Exporting to Terraform</a></li>
       <li><a href="#updates">Updates and troubleshooting</a></li>
     </ol>
   </nav>
@@ -97,13 +99,25 @@
         <li><strong>Edit a step:</strong> select it and change its settings on the right. <strong>Try on nodes</strong> runs just that step on a node, without saving.</li>
         <li><strong>Handle failure:</strong> add an "on failure" step beside any step, for example to roll back.</li>
         <li><strong>Strategy:</strong> the bar above the canvas sets the order (node first, step first, parallel) and whether to stop or keep going when a step fails.</li>
-        <li><strong>Write steps from a description:</strong> <strong>Describe steps with AI</strong> drafts steps from a sentence, if the <a href="#assistant">assistant</a> is set up.</li>
-        <li><strong>Undo:</strong> undo and redo are in the header.</li>
+        <li><strong>Write steps from a description:</strong> <strong>Describe steps with AI</strong> drafts steps from a sentence; see <a href="#ai">AI features</a>.</li>
+        <li><strong>Undo:</strong> every edit can be undone; see <a href="#undo">Undo and history</a>.</li>
       </ul>
       <figure class="shot"><img src="assets/screens/builder.webp" width="1920" height="1200" loading="lazy" alt="The workflow builder with a step selected."></figure>
       <p>The other tabs cover the rest of the job: Details (name, group, description), Options, Nodes, Schedule, Notifications and Settings (concurrency, log limits, log filters, lifecycle plugins and, on Enterprise, <a href="#roi">ROI</a>).</p>
       <h3>Saving</h3>
       <p><strong>Save</strong> (or <kbd>⌘</kbd> <kbd>S</kbd>) first shows what changed since the last save, so you can check it. If the server would reject the job, the problems are listed above the editor with a link to each. Once a job is saved and unchanged, the Save button becomes <strong>Run</strong>.</p>
+    </section>
+
+    <section id="undo">
+      <h2>Undo and history</h2>
+      <p>Every change in the job editor can be undone, on every tab: adding or moving steps, editing options, the schedule, notifications and settings.</p>
+      <ul>
+        <li><strong>Undo and redo:</strong> <kbd>⌘</kbd> <kbd>Z</kbd> and <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd> and <kbd>Ctrl</kbd> <kbd>Y</kbd> on Windows and Linux), or the arrows in the header. Inside a text box, the box's own undo applies first.</li>
+        <li><strong>Change history:</strong> the clock button in the header lists every edit by name, newest first. Pick any entry to go back to that point. Nothing is lost: later changes stay available to redo, or pick a later entry.</li>
+        <li><strong>Review before saving:</strong> Save shows what changed since the last save.</li>
+        <li><strong>Leaving:</strong> if you leave the editor with unsaved changes, it asks whether to discard them.</li>
+      </ul>
+      <figure class="shot"><img src="assets/screens/history.webp" width="1920" height="1200" loading="lazy" alt="The change history menu in the job editor."></figure>
     </section>
 
     <section id="options">
@@ -166,11 +180,45 @@
       <p>Totals are estimates: successful runs multiplied by each job's current hours per run.</p>
     </section>
 
-    <section id="assistant">
-      <h2>The assistant</h2>
+    <section id="ai">
+      <h2>AI features</h2>
+      <p>AI features need an API key from Anthropic or OpenAI. Open <strong>Assistant</strong>, choose the settings button, pick the provider and paste the key. The key stays on your computer, in the app's own settings, and is sent only to that provider. Without a key, everything else in the app works as normal.</p>
+      <p>Nothing the AI writes is applied without you seeing it first.</p>
+      <h3>Describe steps</h3>
+      <p>In the workflow builder, choose <strong>Describe steps with AI</strong> and say what the job should do, or start from a quick prompt. It uses the step types installed on your server and the job's options, and shows the steps for review before adding them.</p>
+      <figure class="shot"><img src="assets/screens/ai-steps.webp" width="1920" height="1200" loading="lazy" alt="The Describe steps dialog."></figure>
+      <h3>In the script editor</h3>
+      <p>Open a script step's editor full screen and use the AI button to write code from a description, rewrite the selected lines, fix the problems the editor found, or explain the code. A suggestion is applied as one change, so <kbd>⌘</kbd> <kbd>Z</kbd> puts the old text back.</p>
+      <h3>AutoDocument</h3>
+      <p>On a job's page, <strong>Document</strong> writes Markdown documentation for the job as you watch. Preview it, copy it, download it, or regenerate it. The app remembers the last document for each job and tells you when the job has changed since.</p>
+      <h3>Describe access</h3>
+      <p>In an access control policy, describe who should be able to do what. The proposed rules are shown as plain sentences, risky grants are flagged, and they're only added to the policy when you say so.</p>
+      <h3>Option descriptions</h3>
+      <p>When an option is created because a step refers to it, the app asks for a three-to-seven word description of it in one short request.</p>
+      <h3 id="assistant">The assistant</h3>
       <p>The assistant answers questions about your server: which jobs failed today, why a run failed, which nodes match a tag. It can also draft jobs. It works with your Rundeck permissions and asks before it changes anything.</p>
-      <p>To set it up, open <strong>Assistant</strong>, choose the settings button, pick Anthropic or OpenAI, and paste an API key from that provider. The key is kept on your computer, in the app's own settings, and sent only to that provider.</p>
       <figure class="shot"><img src="assets/screens/assistant.webp" width="1920" height="1200" loading="lazy" alt="The assistant."></figure>
+      <h3>Shared prompts</h3>
+      <p>Server administrators can edit the quick prompts offered to everyone under <strong>Server</strong>, <strong>AI prompts</strong>, or from <strong>Manage</strong> beside the quick prompts.</p>
+    </section>
+
+    <section id="terraform">
+      <h2>Exporting to Terraform</h2>
+      <p>Any job can be exported as Terraform, as <code>rundeck_job</code> resources for the official <code>rundeck/rundeck</code> provider (version 1.5 or later).</p>
+      <ul>
+        <li><strong>One job:</strong> on the job's page, open the <strong>…</strong> menu and choose <strong>Export as Terraform</strong>.</li>
+        <li><strong>Several jobs:</strong> on the Jobs page, tick the jobs and choose <strong>Terraform</strong>.</li>
+      </ul>
+      <p>The export opens beside the page. <strong>Download .tf</strong> saves it as a file; <strong>Copy</strong> puts it on the clipboard. The project becomes a <code>project_name</code> variable, so the same file can target another project.</p>
+      <figure class="shot"><img src="assets/screens/terraform.webp" width="1920" height="1200" loading="lazy" alt="Terraform export of a job."></figure>
+      <h3>Using the file</h3>
+      <ol>
+        <li>Set <code>RUNDECK_URL</code> and <code>RUNDECK_AUTH_TOKEN</code> for the server Terraform should manage.</li>
+        <li>Run <code>terraform init</code>, then <code>terraform plan</code>.</li>
+        <li>To manage jobs that already exist on that server rather than create new ones, leave <strong>Keep job UUIDs</strong> on and import each job first: <code>terraform import &lt;address&gt; &lt;project&gt;/&lt;uuid&gt;</code>.</li>
+      </ol>
+      <h3>What carries over</h3>
+      <p>Every setting the provider supports is mapped. Rundeck's own references such as <code>${option.version}</code> are escaped so Terraform doesn't treat them as its own, and multi-line scripts keep their exact text. If a setting has no place in the provider, the export says so at the top and lists it in a comment on that job's resource, so you know what <code>terraform apply</code> would leave out.</p>
     </section>
 
     <section id="updates">

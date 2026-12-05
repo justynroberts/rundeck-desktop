@@ -28,7 +28,7 @@
   <div class="wrap">
     <div class="intro">
       <h1>Rundeck, as a desktop app</h1>
-      <p class="lede">Rundeck Desktop connects to the Rundeck or Runbook Automation server you already run and gives it a cleaner interface: build workflows by dragging steps, run jobs with their options in one dialog, and read logs that make sense. Your server, jobs and permissions stay exactly as they are.</p>
+      <p class="lede">Rundeck Desktop connects to the Rundeck or Runbook Automation server you already run and gives it a cleaner interface: build workflows by dragging steps, get AI help where it saves time, undo any edit, measure the hours automation saves, and export jobs as Terraform. Your server, jobs and permissions stay exactly as they are.</p>
       <div class="actions">
         <a id="hero-dl" class="btn btn-primary" data-dl-hero href="https://github.com/justynroberts/pagerduty-automation-releases/releases/download/v0.4.8/Rundeck-Desktop-0.4.8.dmg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
@@ -51,13 +51,62 @@
 
       <div class="feature">
         <div>
-          <h3>Build workflows by dragging steps</h3>
-          <p>Commands, scripts, other jobs and plugin steps sit in a palette. Drag them into place, wire an "on failure" step beside any step, and try a step on a node before you save.</p>
+          <h3>AI that works inside the app</h3>
+          <p>Bring your own Anthropic or OpenAI key and AI turns up where it saves time. Every suggestion is shown for review first.</p>
           <ul>
-            <li>Options a script refers to, like <code>@option.version@</code>, are created as you type.</li>
-            <li>Before saving you see exactly what changed.</li>
-            <li>Undo and redo for every edit.</li>
+            <li><strong>Describe steps:</strong> say what the job should do and get workflow steps built from the step types on your server.</li>
+            <li><strong>Script editor:</strong> write a script from a description, rewrite a selection, fix problems or explain code.</li>
+            <li><strong>AutoDocument:</strong> write Markdown documentation for any job.</li>
+            <li><strong>Access policies:</strong> describe who may do what and get ACL rules, with risky grants flagged.</li>
+            <li><strong>Assistant:</strong> ask about jobs, runs and failures. It uses your permissions and asks before it changes anything.</li>
+            <li><strong>Options:</strong> options created from a script get a short description written for them.</li>
           </ul>
+          <p class="more"><a href="guide.html#ai">AI features</a></p>
+        </div>
+        <div class="shot"><img src="assets/screens/ai-steps.webp" width="1920" height="1200" loading="lazy" alt="The Describe steps dialog with a plain-language description of a backup job."></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Undo anything</h3>
+          <p>Every change in the job editor, on every tab, can be undone and redone with <kbd>⌘</kbd> <kbd>Z</kbd> and <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>Z</kbd>.</p>
+          <ul>
+            <li>The change history lists each edit by name. Pick any point to go back to it; later changes stay available to redo.</li>
+            <li>Before saving you see exactly what changed since the last save.</li>
+            <li>Leaving with unsaved changes asks first.</li>
+          </ul>
+          <p class="more"><a href="guide.html#undo">Undo and history</a></p>
+        </div>
+        <div class="shot"><img src="assets/screens/history.webp" width="1920" height="1200" loading="lazy" alt="The change history menu listing recent edits in the job editor."></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Measure the time automation saves</h3>
+          <p>On Runbook Automation (Enterprise), set how many hours of manual work each job replaces, for many jobs at once, and apply them in one save. The project overview then shows hours, and money, saved.</p>
+          <p class="more"><a href="guide.html#roi">ROI metrics</a></p>
+        </div>
+        <div class="shot"><img src="assets/screens/roi.webp" width="1920" height="1200" loading="lazy" alt="The ROI page: jobs with successful runs, hours saved per run and value."></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Export any job as Terraform</h3>
+          <p>Turn one job, or any selection of jobs, into <code>rundeck_job</code> resources for the official Rundeck Terraform provider. Copy it or download a <code>.tf</code> file.</p>
+          <ul>
+            <li>Option references like <code>${option.version}</code> are escaped so Terraform leaves them alone.</li>
+            <li>Anything the provider can't express is listed, never silently dropped.</li>
+            <li>Keep job UUIDs to bring existing jobs under Terraform with <code>terraform import</code>.</li>
+          </ul>
+          <p class="more"><a href="guide.html#terraform">Exporting to Terraform</a></p>
+        </div>
+        <div class="shot"><img src="assets/screens/terraform.webp" width="1920" height="1200" loading="lazy" alt="Terraform export of a job, with Download .tf and Copy buttons."></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Build workflows by dragging steps</h3>
+          <p>Commands, scripts, other jobs and plugin steps sit in a palette. Drag them into place, wire an "on failure" step beside any step, and try a step on a node before you save. Options a script refers to, like <code>@option.version@</code>, are created as you type.</p>
           <p class="more"><a href="guide.html#build">Building jobs</a></p>
         </div>
         <div class="shot"><img src="assets/screens/job-options.webp" width="1920" height="1200" loading="lazy" alt="The Options tab of the job editor, with a preview of the run form."></div>
@@ -79,24 +128,6 @@
           <p class="more"><a href="guide.html#overview">Project overview</a></p>
         </div>
         <div class="shot"><img src="assets/screens/overview.webp" width="1920" height="1200" loading="lazy" alt="Project overview with runs per day, success rate and failing jobs."></div>
-      </div>
-
-      <div class="feature">
-        <div>
-          <h3>Measure the time automation saves</h3>
-          <p>On Runbook Automation (Enterprise), set how many hours of manual work each job replaces, for many jobs at once. The overview then shows hours, and money, saved.</p>
-          <p class="more"><a href="guide.html#roi">ROI metrics</a></p>
-        </div>
-        <div class="shot"><img src="assets/screens/roi.webp" width="1920" height="1200" loading="lazy" alt="The ROI page: jobs with successful runs, hours saved per run and value."></div>
-      </div>
-
-      <div class="feature">
-        <div>
-          <h3>Ask about your server</h3>
-          <p>The assistant looks up jobs, runs and nodes, explains failures and drafts jobs, using your Rundeck permissions. It asks before changing anything. Bring your own Anthropic or OpenAI key.</p>
-          <p class="more"><a href="guide.html#assistant">The assistant</a></p>
-        </div>
-        <div class="shot"><img src="assets/screens/assistant.webp" width="1920" height="1200" loading="lazy" alt="The assistant with suggested questions."></div>
       </div>
 
       <div class="feature">
