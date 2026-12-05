@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!-- MIT License - Copyright (c) fintonlabs.com -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rundeck Desktop: a desktop app for Rundeck and Runbook Automation</title>
+<meta name="description" content="Rundeck Desktop is a desktop app for Rundeck and PagerDuty Runbook Automation: a drag-and-drop workflow builder, readable run logs, project overviews and ROI tracking, against your existing server.">
+<meta property="og:title" content="Rundeck Desktop">
+<meta property="og:description" content="A desktop app for Rundeck and Runbook Automation, with a drag-and-drop workflow builder.">
+<meta property="og:image" content="https://justynroberts.github.io/rundeck-desktop/assets/screens/builder.webp">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="26" height="26">Rundeck <b>Desktop</b></a>
+    <nav aria-label="Site">
+      <a href="#features" class="hide-sm">Features</a>
+      <a href="guide.html">User guide</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="intro">
+      <h1>Rundeck, as a desktop app</h1>
+      <p class="lede">Rundeck Desktop connects to the Rundeck or Runbook Automation server you already run and gives it a cleaner interface: build workflows by dragging steps, run jobs with their options in one dialog, and read logs that make sense. Your server, jobs and permissions stay exactly as they are.</p>
+      <div class="actions">
+        <a id="hero-dl" class="btn btn-primary" data-dl-hero href="https://github.com/justynroberts/pagerduty-automation-releases/releases/download/v0.4.8/Rundeck-Desktop-0.4.8.dmg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          <span>Download for macOS</span>
+        </a>
+        <a class="btn" href="guide.html">Read the user guide</a>
+      </div>
+      <p class="meta" id="hero-note">macOS 12 or later · Apple silicon and Intel · signed and notarised · 222 MB · <a class="dl-tag" href="https://github.com/justynroberts/pagerduty-automation-releases/releases/tag/v0.4.8">Version <span class="dl-ver">0.4.8</span> release notes</a></p>
+      <p class="others">Also for <a href="#download">Windows and Linux</a> (beta).</p>
+    </div>
+    <figure class="shot lead-shot">
+      <img src="assets/screens/builder.webp" width="1920" height="1200" alt="The workflow builder: steps joined top to bottom, a step palette on the left and the selected step's settings on the right.">
+    </figure>
+  </div>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="sub">Everything goes through Rundeck's own API with your own login, so whatever you can do in Rundeck you can do here, and nothing else.</p>
+
+      <div class="feature">
+        <div>
+          <h3>Build workflows by dragging steps</h3>
+          <p>Commands, scripts, other jobs and plugin steps sit in a palette. Drag them into place, wire an "on failure" step beside any step, and try a step on a node before you save.</p>
+          <ul>
+            <li>Options a script refers to, like <code>@option.version@</code>, are created as you type.</li>
+            <li>Before saving you see exactly what changed.</li>
+            <li>Undo and redo for every edit.</li>
+          </ul>
+          <p class="more"><a href="guide.html#build">Building jobs</a></p>
+        </div>
+        <div class="shot"><img src="assets/screens/job-options.webp" width="1920" height="1200" loading="lazy" alt="The Options tab of the job editor, with a preview of the run form."></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Run with options, read the log</h3>
+          <p>Run opens one dialog with the job's options, now or later. The run page shows the workflow beside the log, with search and follow.</p>
+          <p class="more"><a href="guide.html#run">Running jobs</a></p>
+        </div>
+        <div class="shot"><img src="assets/screens/run-log.webp" width="1920" height="1200" loading="lazy" alt="A finished run: the workflow on the left and the log on the right."></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>See how a project is doing</h3>
+          <p>Each project opens on an overview: runs and success rate over 14 days against the 14 before, what's failing most, what needs attention and what runs next.</p>
+          <p class="more"><a href="guide.html#overview">Project overview</a></p>
+        </div>
+        <div class="shot"><img src="assets/screens/overview.webp" width="1920" height="1200" loading="lazy" alt="Project overview with runs per day, success rate and failing jobs."></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Measure the time automation saves</h3>
+          <p>On Runbook Automation (Enterprise), set how many hours of manual work each job replaces, for many jobs at once. The overview then shows hours, and money, saved.</p>
+          <p class="more"><a href="guide.html#roi">ROI metrics</a></p>
+        </div>
+        <div class="shot"><img src="assets/screens/roi.webp" width="1920" height="1200" loading="lazy" alt="The ROI page: jobs with successful runs, hours saved per run and value."></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Ask about your server</h3>
+          <p>The assistant looks up jobs, runs and nodes, explains failures and drafts jobs, using your Rundeck permissions. It asks before changing anything. Bring your own Anthropic or OpenAI key.</p>
+          <p class="more"><a href="guide.html#assistant">The assistant</a></p>
+        </div>
+        <div class="shot"><img src="assets/screens/assistant.webp" width="1920" height="1200" loading="lazy" alt="The assistant with suggested questions."></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Find anything with <kbd>⌘</kbd> <kbd>K</kbd></h3>
+          <p>Jump to a job, a run, a page or a project, or start a new job, from the keyboard.</p>
+          <p class="more"><a href="guide.html#around">Finding your way around</a></p>
+        </div>
+        <div class="shot"><img src="assets/screens/search.webp" width="1920" height="1200" loading="lazy" alt="The search palette listing actions and jobs."></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <p class="sub">Version <span class="dl-ver">0.4.8</span>. Once installed, the app updates itself.</p>
+      <table class="dl">
+        <thead><tr><th>System</th><th>File</th><th>Size</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>macOS 12 or later<span class="note">Apple silicon and Intel. Signed and notarised by Apple.</span></td>
+            <td><a data-dl="mac" data-size="222" href="https://github.com/justynroberts/pagerduty-automation-releases/releases/download/v0.4.8/Rundeck-Desktop-0.4.8.dmg">Rundeck-Desktop-<span class="dl-ver">0.4.8</span>.dmg</a></td>
+            <td class="size" data-size-for="mac">222 MB</td>
+          </tr>
+          <tr>
+            <td>Windows 10 or 11 <span class="tag">Beta</span><span class="note">x64 and ARM. Not yet code-signed, see <a href="guide.html#install">installing on Windows</a>.</span></td>
+            <td><a data-dl="win" data-size="241" href="https://github.com/justynroberts/pagerduty-automation-releases/releases/download/v0.4.8/Rundeck-Desktop-Setup-0.4.8.exe">Rundeck-Desktop-Setup-<span class="dl-ver">0.4.8</span>.exe</a></td>
+            <td class="size" data-size-for="win">241 MB</td>
+          </tr>
+          <tr>
+            <td>Linux x64 <span class="tag">Beta</span><span class="note">AppImage. Runs on most distributions.</span></td>
+            <td><a data-dl="linux-x64" data-size="128" href="https://github.com/justynroberts/pagerduty-automation-releases/releases/download/v0.4.8/Rundeck-Desktop-0.4.8-x86_64.AppImage">Rundeck-Desktop-<span class="dl-ver">0.4.8</span>-x86_64.AppImage</a></td>
+            <td class="size" data-size-for="linux-x64">128 MB</td>
+          </tr>
+          <tr>
+            <td>Linux ARM64 <span class="tag">Beta</span><span class="note">AppImage, for ARM machines.</span></td>
+            <td><a data-dl="linux-arm64" data-size="130" href="https://github.com/justynroberts/pagerduty-automation-releases/releases/download/v0.4.8/Rundeck-Desktop-0.4.8-arm64.AppImage">Rundeck-Desktop-<span class="dl-ver">0.4.8</span>-arm64.AppImage</a></td>
+            <td class="size" data-size-for="linux-arm64">130 MB</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="links">
+        <a class="dl-tag" href="https://github.com/justynroberts/pagerduty-automation-releases/releases/tag/v0.4.8">Release notes for <span class="dl-ver">0.4.8</span></a>
+        <a href="https://github.com/justynroberts/pagerduty-automation-releases/releases/latest">Latest release</a>
+        <a href="https://github.com/justynroberts/pagerduty-automation-releases/releases">All releases</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="band" id="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <p class="sub">You need the address of a Rundeck or Runbook Automation server and an account on it.</p>
+      <div class="steps">
+        <div>
+          <h3>macOS</h3>
+          <ol>
+            <li>Open the downloaded <code>.dmg</code> and drag Rundeck Desktop into Applications.</li>
+            <li>Open it from Applications.</li>
+            <li>Enter your server's address, for example <code>https://rundeck.example.com</code>, and choose Connect.</li>
+            <li>Sign in with your Rundeck username and password.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Windows</h3>
+          <ol>
+            <li>Run <code>Rundeck-Desktop-Setup.exe</code>.</li>
+            <li>If Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>. This build isn't code-signed yet.</li>
+            <li>The app installs for your user and opens. Enter your server's address, then sign in.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Linux</h3>
+          <ol>
+            <li>Make the AppImage executable: <code>chmod +x Rundeck-Desktop-*.AppImage</code>, or tick "Allow executing" in its file properties.</li>
+            <li>Double-click it, or run it from a terminal.</li>
+            <li>Enter your server's address, then sign in.</li>
+          </ol>
+          <p class="meta">Some distributions need <code>libfuse2</code> to run AppImages.</p>
+        </div>
+      </div>
+      <p class="links"><a href="guide.html">Read the full user guide</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rundeck Desktop is an independent app. Rundeck and Runbook Automation are products of PagerDuty.</span>
+    <a href="guide.html">User guide</a>
+    <button type="button" class="about-btn" id="about-btn" aria-label="About this app" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>About
+    </button>
+  </div>
+</footer>
+
+<dialog class="about" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">Rundeck Desktop</h2>
+  <p>Version <span class="dl-ver">0.4.8</span></p>
+  <p>Made by <a href="https://fintonlabs.com" target="_blank" rel="noopener">FintonLabs</a></p>
+  <div class="row"><button type="button" class="btn" autofocus>Close</button></div>
+</dialog>
+<script src="assets/site.js"></script>
+</body>
+</html>

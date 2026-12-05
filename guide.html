@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!-- MIT License - Copyright (c) fintonlabs.com -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide · Rundeck Desktop</title>
+<meta name="description" content="How to install Rundeck Desktop, connect it to your Rundeck server, build and run jobs, and use the overview, ROI metrics and assistant.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="26" height="26">Rundeck <b>Desktop</b></a>
+    <nav aria-label="Site">
+      <a href="./#features" class="hide-sm">Features</a>
+      <a href="guide.html" aria-current="page">User guide</a>
+      <a href="./#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap guide">
+  <nav class="toc" aria-label="Guide sections">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#install">Install and connect</a></li>
+      <li><a href="#around">Finding your way around</a></li>
+      <li><a href="#overview">Project overview</a></li>
+      <li><a href="#build">Building jobs</a></li>
+      <li><a href="#options">Job options</a></li>
+      <li><a href="#run">Running jobs</a></li>
+      <li><a href="#commands">Commands</a></li>
+      <li><a href="#nodes">Nodes and the job graph</a></li>
+      <li><a href="#admin">Keys and access control</a></li>
+      <li><a href="#roi">ROI metrics</a></li>
+      <li><a href="#assistant">The assistant</a></li>
+      <li><a href="#updates">Updates and troubleshooting</a></li>
+    </ol>
+  </nav>
+
+  <article class="doc">
+    <h1>User guide</h1>
+    <p class="sub">Rundeck Desktop works with Rundeck and PagerDuty Runbook Automation servers. It signs in as you and does everything through the server's API, so your permissions apply exactly as they do in Rundeck's own interface.</p>
+
+    <section id="install">
+      <h2>Install and connect</h2>
+      <p>Download the app for your system from the <a href="./#download">download section</a>, then:</p>
+      <h3>macOS</h3>
+      <ol>
+        <li>Open the <code>.dmg</code> and drag Rundeck Desktop into Applications.</li>
+        <li>Open Rundeck Desktop from Applications. The app is notarised by Apple, so it opens without a warning.</li>
+      </ol>
+      <h3>Windows (beta)</h3>
+      <ol>
+        <li>Run <code>Rundeck-Desktop-Setup.exe</code>. It installs for your user only and doesn't need admin rights.</li>
+        <li>The installer isn't code-signed yet, so Windows may show <strong>Windows protected your PC</strong>. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+      </ol>
+      <h3>Linux (beta)</h3>
+      <ol>
+        <li>Make the AppImage executable with <code>chmod +x Rundeck-Desktop-*.AppImage</code>, or tick "Allow executing file as program" in its properties.</li>
+        <li>Run it. If nothing happens, install <code>libfuse2</code> (on Ubuntu: <code>sudo apt install libfuse2</code>) and try again.</li>
+      </ol>
+      <h3>Connect to your server</h3>
+      <p>On first launch the app asks for your server's address. Enter the address you use for Rundeck in a browser, such as <code>https://rundeck.example.com</code> or <code>http://localhost:4440</code>. <strong>Check</strong> tests it without saving; <strong>Connect</strong> saves it and continues.</p>
+      <figure class="shot"><img src="assets/screens/setup.webp" width="1500" height="1050" loading="lazy" alt="The first-run screen asking for the server URL."></figure>
+      <p>Then sign in with your Rundeck username and password. To switch servers later, open your account menu at the bottom of the sidebar and choose <strong>Change server</strong>, or use <strong>Change Rundeck server…</strong> in the app menu.</p>
+    </section>
+
+    <section id="around">
+      <h2>Finding your way around</h2>
+      <p>The sidebar has the project switcher at the top, then the project's pages: Overview, Jobs, Commands, Activity, Job graph, Nodes and Key storage. <strong>Project admin</strong> holds settings, webhooks, access control and source control. <strong>Server</strong> holds server-wide pages if your account can see them.</p>
+      <p>The arrow at the bottom of the sidebar collapses it to icons; hover an icon to see its name. On narrow windows it collapses on its own.</p>
+      <p>Press <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> on Windows and Linux) from anywhere to search jobs, runs, pages and projects, or to start a new job or command. On list pages, <kbd>/</kbd> jumps to the filter box.</p>
+      <figure class="shot"><img src="assets/screens/search.webp" width="1920" height="1200" loading="lazy" alt="The search palette."></figure>
+      <p>The Projects page lists every project you can see, with its jobs, recent runs and success rate.</p>
+      <figure class="shot"><img src="assets/screens/projects.webp" width="1920" height="1200" loading="lazy" alt="The Projects page."></figure>
+    </section>
+
+    <section id="overview">
+      <h2>Project overview</h2>
+      <p>Each project opens on its overview. The row of figures at the top covers the last 14 days: runs in progress, total runs, success rate, failures and median duration, each compared with the 14 days before.</p>
+      <p>Below that: runs per day, the jobs failing most often, runs that need attention (with <strong>Run again</strong>), and scheduled runs coming up. A project message of the day, if set, shows above the figures.</p>
+      <figure class="shot"><img src="assets/screens/overview.webp" width="1920" height="1200" loading="lazy" alt="The project overview."></figure>
+    </section>
+
+    <section id="build">
+      <h2>Building jobs</h2>
+      <p>The Jobs page lists jobs by group, with each job's recent runs, failures and a Run button. Choose <strong>New job</strong> to start one, or <strong>Import</strong> to load a job definition file.</p>
+      <figure class="shot"><img src="assets/screens/jobs.webp" width="1920" height="1200" loading="lazy" alt="The Jobs list."></figure>
+      <h3>The workflow builder</h3>
+      <p>The Workflow tab is a canvas of steps, run from top to bottom. A new job gets a default name you can change later.</p>
+      <ul>
+        <li><strong>Add a step:</strong> drag a kind from the palette on the left (Command, Script, Script file or URL, Run another job, and the plugin steps your server offers), or click it to add it at the end.</li>
+        <li><strong>Edit a step:</strong> select it and change its settings on the right. <strong>Try on nodes</strong> runs just that step on a node, without saving.</li>
+        <li><strong>Handle failure:</strong> add an "on failure" step beside any step, for example to roll back.</li>
+        <li><strong>Strategy:</strong> the bar above the canvas sets the order (node first, step first, parallel) and whether to stop or keep going when a step fails.</li>
+        <li><strong>Write steps from a description:</strong> <strong>Describe steps with AI</strong> drafts steps from a sentence, if the <a href="#assistant">assistant</a> is set up.</li>
+        <li><strong>Undo:</strong> undo and redo are in the header.</li>
+      </ul>
+      <figure class="shot"><img src="assets/screens/builder.webp" width="1920" height="1200" loading="lazy" alt="The workflow builder with a step selected."></figure>
+      <p>The other tabs cover the rest of the job: Details (name, group, description), Options, Nodes, Schedule, Notifications and Settings (concurrency, log limits, log filters, lifecycle plugins and, on Enterprise, <a href="#roi">ROI</a>).</p>
+      <h3>Saving</h3>
+      <p><strong>Save</strong> (or <kbd>⌘</kbd> <kbd>S</kbd>) first shows what changed since the last save, so you can check it. If the server would reject the job, the problems are listed above the editor with a link to each. Once a job is saved and unchanged, the Save button becomes <strong>Run</strong>.</p>
+    </section>
+
+    <section id="options">
+      <h2>Job options</h2>
+      <p>Options are the values someone fills in when they run the job, such as a version or an environment. Refer to them from steps:</p>
+      <ul>
+        <li>In scripts: <code>@option.version@</code></li>
+        <li>In commands and plugin settings: <code>${option.version}</code></li>
+      </ul>
+      <p>When a step refers to an option that doesn't exist yet, the editor creates it as you type and gives it a short description, so a script like <code>echo deploying @option.version@</code> gets a <code>version</code> option without a trip to the Options tab. A notice says which options were added.</p>
+      <p>On the Options tab you can set each option's label, description, default, whether it's required, and allowed values (a fixed list, a list from a URL, or a plugin). The panel on the right previews the run form.</p>
+      <figure class="shot"><img src="assets/screens/job-options.webp" width="1920" height="1200" loading="lazy" alt="The Options tab."></figure>
+    </section>
+
+    <section id="run">
+      <h2>Running jobs</h2>
+      <p>Choose <strong>Run</strong> on a job, or in the Jobs list. If the job has options, a dialog asks for them. You can run now or pick a time, and choose how detailed the log should be.</p>
+      <figure class="shot"><img src="assets/screens/run-options.webp" width="1920" height="1200" loading="lazy" alt="The run dialog with the job's options."></figure>
+      <p>The run page shows the workflow on the left, marking each step as it passes or fails, and the log on the right. Search the log, follow it as it grows, or download it. <strong>Run again</strong> repeats the run with the same options. A running run can be aborted, and a scheduled one cancelled.</p>
+      <figure class="shot"><img src="assets/screens/run-log.webp" width="1920" height="1200" loading="lazy" alt="A run with its workflow and log."></figure>
+      <p><strong>Activity</strong> lists every run in the project, with a calendar of the last week and filters for status, job, user and time.</p>
+      <figure class="shot"><img src="assets/screens/activity.webp" width="1920" height="1200" loading="lazy" alt="The Activity page."></figure>
+    </section>
+
+    <section id="commands">
+      <h2>Commands</h2>
+      <p>Commands runs a one-off command or script on nodes without making a job. Pick the nodes with a filter, choose how many run in parallel, and run. <strong>Save as job</strong> turns it into a job when it's worth keeping.</p>
+      <figure class="shot"><img src="assets/screens/commands.webp" width="1920" height="1200" loading="lazy" alt="The Commands page."></figure>
+    </section>
+
+    <section id="nodes">
+      <h2>Nodes and the job graph</h2>
+      <p><strong>Nodes</strong> lists the project's nodes with filters by tag, OS, architecture and status. Select some and choose <strong>Run command</strong> to run on them.</p>
+      <figure class="shot"><img src="assets/screens/nodes.webp" width="1920" height="1200" loading="lazy" alt="The Nodes page."></figure>
+      <p><strong>Job graph</strong> shows which jobs run which, through "Run another job" steps.</p>
+      <figure class="shot"><img src="assets/screens/job-graph.webp" width="1920" height="1200" loading="lazy" alt="The job graph."></figure>
+    </section>
+
+    <section id="admin">
+      <h2>Keys and access control</h2>
+      <p><strong>Key storage</strong> holds the passwords and SSH keys jobs use to reach nodes. You can add and delete keys; Rundeck never shows a stored secret again.</p>
+      <figure class="shot"><img src="assets/screens/key-storage.webp" width="1920" height="1200" loading="lazy" alt="Key storage."></figure>
+      <p><strong>Access control</strong>, under Project admin, edits the project's ACL policies, starting from a template. Server-wide policies are under Server.</p>
+      <figure class="shot"><img src="assets/screens/access-control.webp" width="1920" height="1200" loading="lazy" alt="Access control policies."></figure>
+    </section>
+
+    <section id="roi">
+      <h2>ROI metrics</h2>
+      <div class="callout"><p>ROI needs Runbook Automation (Rundeck Enterprise) 4.7 or later with the ROI Metrics plugin. On other servers the ROI page and tile don't appear.</p></div>
+      <p>ROI tracks the manual work your automation replaces. For each job you set the <strong>hours saved per run</strong>; Enterprise records that value on every run, and the app adds up successful runs.</p>
+      <ol>
+        <li>Open <strong>ROI</strong> in the sidebar. It lists every job with its successful runs over the last 30 days.</li>
+        <li>Optionally, enter what an hour of manual work costs and pick a currency, then <strong>Save rate</strong>. The app then shows money saved too.</li>
+        <li>Type hours into any job's box. To set many at once, filter the list, enter a number beside <strong>Set every job to</strong>, and choose <strong>Fill</strong>.</li>
+        <li>Choose <strong>Apply to N jobs</strong>, check the list of changes, and confirm. Any job the server refuses is listed with the reason.</li>
+      </ol>
+      <figure class="shot"><img src="assets/screens/roi.webp" width="1920" height="1200" loading="lazy" alt="The ROI page."></figure>
+      <p>The project overview then shows <strong>Hours saved · 14 days</strong>. You can also set a job's hours in its editor, on the Settings tab under ROI.</p>
+      <figure class="shot"><img src="assets/screens/overview-roi.webp" width="1920" height="1200" loading="lazy" alt="The overview with the hours saved tile."></figure>
+      <p>Totals are estimates: successful runs multiplied by each job's current hours per run.</p>
+    </section>
+
+    <section id="assistant">
+      <h2>The assistant</h2>
+      <p>The assistant answers questions about your server: which jobs failed today, why a run failed, which nodes match a tag. It can also draft jobs. It works with your Rundeck permissions and asks before it changes anything.</p>
+      <p>To set it up, open <strong>Assistant</strong>, choose the settings button, pick Anthropic or OpenAI, and paste an API key from that provider. The key is kept on your computer, in the app's own settings, and sent only to that provider.</p>
+      <figure class="shot"><img src="assets/screens/assistant.webp" width="1920" height="1200" loading="lazy" alt="The assistant."></figure>
+    </section>
+
+    <section id="updates">
+      <h2>Updates and troubleshooting</h2>
+      <h3>Updates</h3>
+      <p>The app checks for a new version shortly after it starts and every six hours, and downloads it in the background. When it's ready you can restart now or later; "later" installs it the next time you quit. To check by hand, use <strong>Check for Updates…</strong> in the app menu (on Windows and Linux, the File menu).</p>
+      <h3>It can't reach the server</h3>
+      <ul>
+        <li>Use <strong>Check</strong> on the connect screen to test the address. Include <code>https://</code> and any port, such as <code>:4440</code>.</li>
+        <li>If you're signed out unexpectedly, sign in again; Rundeck may have ended the session.</li>
+        <li>To point at a different server, use <strong>Change server</strong> in the account menu.</li>
+      </ul>
+      <h3>Something is missing</h3>
+      <p>Pages and buttons follow your Rundeck permissions. If you can't see a project, a job or an admin page, your account doesn't have access in Rundeck's ACL policies.</p>
+      <h3>Report a problem</h3>
+      <p>Note which app version you installed and your Rundeck server version, and describe what you did and what happened.</p>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rundeck Desktop is an independent app. Rundeck and Runbook Automation are products of PagerDuty.</span>
+    <a href="./">Home</a>
+    <button type="button" class="about-btn" id="about-btn" aria-label="About this app" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>About
+    </button>
+  </div>
+</footer>
+
+<dialog class="about" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">Rundeck Desktop</h2>
+  <p>Version <span class="dl-ver">0.4.8</span></p>
+  <p>Made by <a href="https://fintonlabs.com" target="_blank" rel="noopener">FintonLabs</a></p>
+  <div class="row"><button type="button" class="btn" autofocus>Close</button></div>
+</dialog>
+<script src="assets/site.js"></script>
+</body>
+</html>
