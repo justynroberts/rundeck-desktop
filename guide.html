@@ -140,6 +140,15 @@
       <figure class="shot"><img src="assets/screens/run-log.webp" width="1920" height="1200" loading="lazy" alt="A run with its workflow and log."></figure>
       <p><strong>Activity</strong> lists every run in the project, with a calendar of the last week and filters for status, job, user and time.</p>
       <figure class="shot"><img src="assets/screens/activity.webp" width="1920" height="1200" loading="lazy" alt="The Activity page."></figure>
+      <h3 id="view-log">Reading a log</h3>
+      <p><strong>View log</strong> on the run page opens the log in a large window of its own. The log icon beside each run does the same on the job page, in Activity and on the project overview, so you can read a log without leaving the list.</p>
+      <ul>
+        <li>Search with <kbd>⌘F</kbd> (<kbd>Ctrl</kbd> <kbd>F</kbd> on Windows and Linux). <kbd>Enter</kbd> goes to the next match and <kbd>Shift</kbd> <kbd>Enter</kbd> to the previous one.</li>
+        <li><strong>Matching lines only</strong> hides the rest. Clear it to see the same match with the lines around it.</li>
+        <li><strong>Errors only</strong> appears when the log has error lines. You can also pick one step or one node when there's more than one.</li>
+        <li><strong>Top</strong> and <strong>Bottom</strong> jump to either end, and <kbd>Page Up</kbd> and <kbd>Page Down</kbd> scroll. The log of a running job follows new lines until you scroll up.</li>
+      </ul>
+      <figure class="shot"><img src="assets/screens/log-dialog.webp" width="1920" height="1200" loading="lazy" alt="The log of a failed backup, with a search match highlighted on the line that says permission denied."></figure>
     </section>
 
     <section id="commands">
@@ -248,7 +257,7 @@
         <li>Windows: <code>%APPDATA%\Rundeck Desktop\logs</code></li>
         <li>Linux: <code>~/.config/Rundeck Desktop/logs</code></li>
       </ul>
-      <p>These are the app's own logs. For a job's output, open the run and download its log.</p>
+      <p>These are the app's own logs. For a job's output, see <a href="#view-log">Reading a log</a>.</p>
     </section>
   </article>
 </main>
@@ -267,7 +276,7 @@
 
 <dialog class="about" id="about" aria-labelledby="about-title">
   <h2 id="about-title">Rundeck Desktop</h2>
-  <p>Version <span class="dl-ver">0.4.10</span></p>
+  <p>Version <span class="dl-ver">0.4.11</span></p>
   <p>Made by <a href="https://fintonlabs.com" target="_blank" rel="noopener">FintonLabs</a></p>
   <div class="row"><button type="button" class="btn" autofocus>Close</button></div>
 </dialog>
