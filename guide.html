@@ -136,7 +136,7 @@
       <h2>Running jobs</h2>
       <p>Choose <strong>Run</strong> on a job, or in the Jobs list. If the job has options, a dialog asks for them. You can run now or pick a time, and choose how detailed the log should be.</p>
       <figure class="shot"><img src="assets/screens/run-options.webp" width="1920" height="1200" loading="lazy" alt="The run dialog with the job's options."></figure>
-      <p>The run page shows the workflow on the left, marking each step as it passes or fails, and the log on the right. Search the log, follow it as it grows, or download it. <strong>Run again</strong> repeats the run with the same options. A running run can be aborted, and a scheduled one cancelled.</p>
+      <p>The run page shows the workflow on the left, marking each step as it passes or fails, and the log on the right. Search the log, follow it as it grows, or download it. For wide output, the last button in the log's toolbar hides the workflow and gives the log the full width. <strong>Run again</strong> repeats the run with the same options. A running run can be aborted, and a scheduled one cancelled.</p>
       <figure class="shot"><img src="assets/screens/run-log.webp" width="1920" height="1200" loading="lazy" alt="A run with its workflow and log."></figure>
       <p><strong>Activity</strong> lists every run in the project, with a calendar of the last week and filters for status, job, user and time.</p>
       <figure class="shot"><img src="assets/screens/activity.webp" width="1920" height="1200" loading="lazy" alt="The Activity page."></figure>
@@ -224,7 +224,7 @@
     <section id="updates">
       <h2>Updates and troubleshooting</h2>
       <h3>Updates</h3>
-      <p>The app checks for a new version shortly after it starts and every six hours, and downloads it in the background. When it's ready you can restart now or later; "later" installs it the next time you quit. To check by hand, use <strong>Check for Updates…</strong> in the app menu (on Windows and Linux, the File menu).</p>
+      <p>The app checks for a new version shortly after it starts and every six hours, and downloads it in the background. When it's ready to install, you can restart now or later; "later" installs it the next time you quit. To check by hand, use <strong>Check for Updates…</strong> in the app menu (on Windows and Linux, the File menu).</p>
       <h3>It can't reach the server</h3>
       <ul>
         <li>Use <strong>Check</strong> on the connect screen to test the address. Include <code>https://</code> and any port, such as <code>:4440</code>.</li>
@@ -234,7 +234,21 @@
       <h3>Something is missing</h3>
       <p>Pages and buttons follow your Rundeck permissions. If you can't see a project, a job or an admin page, your account doesn't have access in Rundeck's ACL policies.</p>
       <h3>Report a problem</h3>
-      <p>Note which app version you installed and your Rundeck server version, and describe what you did and what happened.</p>
+      <p>Describe what you did and what happened, give your Rundeck server version, and attach the app's logs.</p>
+      <h3 id="logs">Send the app's logs</h3>
+      <ol>
+        <li>Choose <strong>Help</strong>, then <strong>Send Logs…</strong>. On a Mac, Help is in the menu bar at the top of the screen; on Windows and Linux it's in the app window's menu bar.</li>
+        <li>Choose <strong>Open Email</strong>. A new message opens in your mail app, and the log file is selected in Finder or your file manager. If you use webmail, choose <strong>Show File Only</strong>.</li>
+        <li>Type the address, attach the file and send it.</li>
+      </ol>
+      <p>The app masks the passwords, tokens and keys it recognises, but the file includes your Rundeck server's address, so read it through before you send it. You need version 0.4.9 or later.</p>
+      <p><strong>Help</strong>, then <strong>Show Logs Folder</strong> opens the original logs, where nothing is masked: <code>main.log</code> for the app and <code>updater.log</code> for updates. If the app won't open, you'll find them here:</p>
+      <ul>
+        <li>macOS: <code>~/Library/Logs/Rundeck Desktop</code></li>
+        <li>Windows: <code>%APPDATA%\Rundeck Desktop\logs</code></li>
+        <li>Linux: <code>~/.config/Rundeck Desktop/logs</code></li>
+      </ul>
+      <p>These are the app's own logs. For a job's output, open the run and download its log.</p>
     </section>
   </article>
 </main>
@@ -253,7 +267,7 @@
 
 <dialog class="about" id="about" aria-labelledby="about-title">
   <h2 id="about-title">Rundeck Desktop</h2>
-  <p>Version <span class="dl-ver">0.4.8</span></p>
+  <p>Version <span class="dl-ver">0.4.10</span></p>
   <p>Made by <a href="https://fintonlabs.com" target="_blank" rel="noopener">FintonLabs</a></p>
   <div class="row"><button type="button" class="btn" autofocus>Close</button></div>
 </dialog>
